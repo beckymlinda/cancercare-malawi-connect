@@ -1,6 +1,8 @@
 import { Calendar, MapPin, Clock, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import eventsOutreach from "@/assets/events-outreach.jpg";
+import eventsMobileClinic from "@/assets/events-mobile-clinic.jpg";
 
 const events = [
   {
@@ -43,14 +45,19 @@ const events = [
 
 const EventsPage = () => (
   <div className="container py-8">
-    <div className="mb-8">
-      <h1 className="flex items-center gap-2 font-display text-2xl font-bold sm:text-3xl">
-        <Calendar className="h-6 w-6 text-primary" />
-        Outreach & Screening Events
-      </h1>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Upcoming mobile cancer screening events across Malawi
-      </p>
+    {/* Hero Banner */}
+    <div className="relative mb-8 overflow-hidden rounded-xl">
+      <img src={eventsOutreach} alt="Cancer awareness outreach event" className="h-48 w-full object-cover sm:h-64" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+      <div className="absolute bottom-0 left-0 p-6">
+        <h1 className="flex items-center gap-2 font-display text-2xl font-bold text-white sm:text-3xl">
+          <Calendar className="h-6 w-6" />
+          Outreach & Screening Events
+        </h1>
+        <p className="mt-1 text-sm text-white/80">
+          Upcoming mobile cancer screening events across Malawi
+        </p>
+      </div>
     </div>
 
     <div className="space-y-4">
@@ -89,16 +96,20 @@ const EventsPage = () => (
       ))}
     </div>
 
-    <div className="mt-8 rounded-lg bg-accent/50 p-6 text-center">
-      <h3 className="font-display text-base font-bold">Want to organize a screening event?</h3>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Contact us to partner on mobile cancer screening outreach in your community.
-      </p>
-      <a href="mailto:info@cancercaremalawi.org">
-        <Button variant="outline" className="mt-4">
-          Contact Us
-        </Button>
-      </a>
+    {/* Mobile Clinic CTA */}
+    <div className="mt-8 overflow-hidden rounded-lg border">
+      <img src={eventsMobileClinic} alt="Mobile clinic reaching rural communities" className="h-48 w-full object-cover sm:h-56" />
+      <div className="bg-accent/50 p-6 text-center">
+        <h3 className="font-display text-base font-bold">Want to organize a screening event?</h3>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Contact us to partner on mobile cancer screening outreach in your community.
+        </p>
+        <a href="mailto:info@cancercaremalawi.org">
+          <Button variant="outline" className="mt-4">
+            Contact Us
+          </Button>
+        </a>
+      </div>
     </div>
   </div>
 );

@@ -1,6 +1,8 @@
 import { BookOpen, AlertCircle, CheckCircle, HelpCircle } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
+import learnScreening from "@/assets/learn-screening.jpg";
+import learnDoctor from "@/assets/learn-doctor.jpg";
 
 const cancerTypes = [
   {
@@ -30,36 +32,44 @@ const myths = [
 
 const LearnPage = () => (
   <div className="container py-8">
-    <div className="mb-8">
-      <h1 className="flex items-center gap-2 font-display text-2xl font-bold sm:text-3xl">
-        <BookOpen className="h-6 w-6 text-primary" />
-        Learn About Cancer
-      </h1>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Important information about cancer signs, screening, and care in Malawi
-      </p>
+    {/* Hero Banner */}
+    <div className="relative mb-8 overflow-hidden rounded-xl">
+      <img src={learnDoctor} alt="Doctor consulting patient about cancer" className="h-48 w-full object-cover sm:h-64" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+      <div className="absolute bottom-0 left-0 p-6">
+        <h1 className="flex items-center gap-2 font-display text-2xl font-bold text-white sm:text-3xl">
+          <BookOpen className="h-6 w-6" />
+          Learn About Cancer
+        </h1>
+        <p className="mt-1 text-sm text-white/80">
+          Important information about cancer signs, screening, and care in Malawi
+        </p>
+      </div>
     </div>
 
     {/* How Screening Works */}
-    <section className="mb-10 rounded-lg border bg-accent/30 p-6">
-      <h2 className="mb-3 font-display text-lg font-bold">How Cancer Screening Works in Malawi</h2>
-      <div className="space-y-3 text-sm text-muted-foreground">
-        <p>Cancer screening involves checking for cancer before symptoms appear. In Malawi, screening is available at district hospitals, central hospitals, and through mobile outreach programs.</p>
-        <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-md bg-card p-4">
-            <span className="mb-2 block text-2xl">1️⃣</span>
-            <h4 className="font-semibold text-foreground">Visit a Center</h4>
-            <p className="mt-1">Go to your nearest cancer screening center or attend a mobile clinic.</p>
-          </div>
-          <div className="rounded-md bg-card p-4">
-            <span className="mb-2 block text-2xl">2️⃣</span>
-            <h4 className="font-semibold text-foreground">Get Screened</h4>
-            <p className="mt-1">Trained health workers will perform the appropriate tests for your risk factors.</p>
-          </div>
-          <div className="rounded-md bg-card p-4">
-            <span className="mb-2 block text-2xl">3️⃣</span>
-            <h4 className="font-semibold text-foreground">Get Results</h4>
-            <p className="mt-1">You'll receive results and guidance on next steps. Early detection saves lives.</p>
+    <section className="mb-10 overflow-hidden rounded-lg border">
+      <img src={learnScreening} alt="Healthcare worker performing cancer screening" className="h-48 w-full object-cover sm:h-56" />
+      <div className="bg-accent/30 p-6">
+        <h2 className="mb-3 font-display text-lg font-bold">How Cancer Screening Works in Malawi</h2>
+        <div className="space-y-3 text-sm text-muted-foreground">
+          <p>Cancer screening involves checking for cancer before symptoms appear. In Malawi, screening is available at district hospitals, central hospitals, and through mobile outreach programs.</p>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-md bg-card p-4">
+              <span className="mb-2 block text-2xl">1️⃣</span>
+              <h4 className="font-semibold text-foreground">Visit a Center</h4>
+              <p className="mt-1">Go to your nearest cancer screening center or attend a mobile clinic.</p>
+            </div>
+            <div className="rounded-md bg-card p-4">
+              <span className="mb-2 block text-2xl">2️⃣</span>
+              <h4 className="font-semibold text-foreground">Get Screened</h4>
+              <p className="mt-1">Trained health workers will perform the appropriate tests for your risk factors.</p>
+            </div>
+            <div className="rounded-md bg-card p-4">
+              <span className="mb-2 block text-2xl">3️⃣</span>
+              <h4 className="font-semibold text-foreground">Get Results</h4>
+              <p className="mt-1">You'll receive results and guidance on next steps. Early detection saves lives.</p>
+            </div>
           </div>
         </div>
       </div>

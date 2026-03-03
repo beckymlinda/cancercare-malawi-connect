@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone, Heart } from "lucide-react";
+import { Menu, X, Phone, Heart, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/AuthContext";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -11,6 +12,7 @@ const navLinks = [
 ];
 
 const Navbar = () => {
+  const { isAuthenticated } = useAuth();
   const [open, setOpen] = useState(false);
   const location = useLocation();
 
@@ -44,6 +46,12 @@ const Navbar = () => {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link to={isAuthenticated ? "/admin" : "/login"}>
+            <Button size="sm" variant="ghost" className="hidden gap-1.5 sm:flex">
+              <LogIn className="h-3.5 w-3.5" />
+              {isAuthenticated ? "Dashboard" : "Login"}
+            </Button>
+          </Link>
           <a href="tel:+2651755555">
             <Button size="sm" variant="destructive" className="hidden gap-1.5 sm:flex">
               <Phone className="h-3.5 w-3.5" />

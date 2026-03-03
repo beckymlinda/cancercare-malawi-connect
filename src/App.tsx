@@ -3,36 +3,66 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "@/contexts/AuthContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Index from "./pages/Index";
 import Centers from "./pages/Centers";
 import Learn from "./pages/Learn";
 import Events from "./pages/Events";
+import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
+import AdminLayout from "./pages/admin/AdminLayout";
+import Dashboard from "./pages/admin/Dashboard";
+import PatientManagement from "./pages/admin/PatientManagement";
+import FacilityManager from "./pages/admin/FacilityManager";
+import CostEditor from "./pages/admin/CostEditor";
+import HSATracking from "./pages/admin/HSATracking";
+import Analytics from "./pages/admin/Analytics";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <div className="flex min-h-screen flex-col">
-          <Navbar />
-          <main className="flex-1">
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/centers" element={<Centers />} />
-              <Route path="/learn" element={<Learn />} />
-              <Route path="/events" element={<Events />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-      </BrowserRouter>
+      <AuthProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            {/* Admin routes — no Navbar/Footer */}
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<Dashboard />} />
+              <Route path="patients" element={<PatientManagement />} />
+              <Route path="facilities" element={<FacilityManager />} />
+              <Route path="costs" element={<CostEditor />} />
+              <Route path="hsa" element={<HSATracking />} />
+              <Route path="analytics" element={<Analytics />} />
+            </Route>
+
+            {/* Public routes */}
+            <Route
+              path="*"
+              element={
+                <div className="flex min-h-screen flex-col">
+                  <Navbar />
+                  <main className="flex-1">
+                    <Routes>
+                      <Route path="/" element={<Index />} />
+                      <Route path="/centers" element={<Centers />} />
+                      <Route path="/learn" element={<Learn />} />
+                      <Route path="/events" element={<Events />} />
+                      <Route path="/login" element={<Login />} />
+                      <Route path="*" element={<NotFound />} />
+                    </Routes>
+                  </main>
+                  <Footer />
+                </div>
+              }
+            />
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );

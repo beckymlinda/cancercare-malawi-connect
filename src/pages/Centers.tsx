@@ -4,6 +4,7 @@ import { cancerCenters } from "@/data/centers";
 import CenterCard from "@/components/CenterCard";
 import SearchFilters from "@/components/SearchFilters";
 import EmergencyBanner from "@/components/EmergencyBanner";
+import centerHospital from "@/assets/center-hospital.jpg";
 
 const CentersPage = () => {
   const [query, setQuery] = useState("");
@@ -25,14 +26,19 @@ const CentersPage = () => {
 
   return (
     <div className="container py-8">
-      <div className="mb-6">
-        <h1 className="flex items-center gap-2 font-display text-2xl font-bold sm:text-3xl">
-          <MapPin className="h-6 w-6 text-primary" />
-          Cancer Centers Directory
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Find cancer screening and treatment facilities across Malawi
-        </p>
+      {/* Hero Banner */}
+      <div className="relative mb-8 overflow-hidden rounded-xl">
+        <img src={centerHospital} alt="Cancer treatment facility in Malawi" className="h-48 w-full object-cover sm:h-64" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+        <div className="absolute bottom-0 left-0 p-6">
+          <h1 className="flex items-center gap-2 font-display text-2xl font-bold text-white sm:text-3xl">
+            <MapPin className="h-6 w-6" />
+            Cancer Centers Directory
+          </h1>
+          <p className="mt-1 text-sm text-white/80">
+            Find cancer screening and treatment facilities across Malawi
+          </p>
+        </div>
       </div>
 
       <div className="mb-6">

@@ -9,6 +9,9 @@ import EmergencyBanner from "@/components/EmergencyBanner";
 import slider1 from "@/assets/slider-1.jpg";
 import slider2 from "@/assets/slider-2.jpg";
 import slider3 from "@/assets/slider-3.jpg";
+import communityAwareness from "@/assets/community-awareness.jpg";
+import hopeFamily from "@/assets/hope-family.jpg";
+import hsaVisit from "@/assets/hsa-visit.jpg";
 
 const slides = [
   { image: slider1, title: "Find Cancer Screening Near You", desc: "Malawi's trusted platform to locate cancer care centers and access life-saving screening." },
@@ -175,6 +178,36 @@ const Index = () => {
             <p className="text-muted-foreground">No centers found for "{search}". Try a different search term.</p>
           </div>
         )}
+      </section>
+
+      {/* Community Impact */}
+      <section className="py-12">
+        <div className="container">
+          <h2 className="mb-6 text-center font-display text-xl font-bold sm:text-2xl">Our Community Impact</h2>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="overflow-hidden rounded-lg border shadow-card">
+              <img src={communityAwareness} alt="Community cancer awareness walk" className="h-48 w-full object-cover" />
+              <div className="p-4">
+                <h3 className="font-display text-sm font-bold">Awareness Campaigns</h3>
+                <p className="mt-1 text-xs text-muted-foreground">Community volunteers spreading cancer awareness across Malawi.</p>
+              </div>
+            </div>
+            <div className="overflow-hidden rounded-lg border shadow-card">
+              <img src={hsaVisit} alt="Health surveillance assistant visiting community" className="h-48 w-full object-cover" />
+              <div className="p-4">
+                <h3 className="font-display text-sm font-bold">HSA Home Visits</h3>
+                <p className="mt-1 text-xs text-muted-foreground">Health workers bringing cancer care directly to families.</p>
+              </div>
+            </div>
+            <div className="overflow-hidden rounded-lg border shadow-card">
+              <img src={hopeFamily} alt="Family supported through cancer journey" className="h-48 w-full object-cover" />
+              <div className="p-4">
+                <h3 className="font-display text-sm font-bold">Stories of Hope</h3>
+                <p className="mt-1 text-xs text-muted-foreground">Families finding strength and hope through early detection.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* CTA */}

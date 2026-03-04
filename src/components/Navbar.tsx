@@ -12,7 +12,7 @@ const navLinks = [
 ];
 
 const Navbar = () => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const [open, setOpen] = useState(false);
   const location = useLocation();
 
@@ -46,7 +46,7 @@ const Navbar = () => {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link to={isAuthenticated ? "/admin" : "/login"}>
+          <Link to={isAuthenticated ? (user?.role === "admin" ? "/admin" : "/patient") : "/login"}>
             <Button size="sm" variant="ghost" className="hidden gap-1.5 sm:flex">
               <LogIn className="h-3.5 w-3.5" />
               {isAuthenticated ? "Dashboard" : "Login"}

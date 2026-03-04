@@ -4,9 +4,9 @@ import AdminSidebar from "@/components/AdminSidebar";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 
 const AdminLayout = () => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
 
-  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  if (!isAuthenticated || user?.role !== "admin") return <Navigate to="/login" replace />;
 
   return (
     <SidebarProvider>

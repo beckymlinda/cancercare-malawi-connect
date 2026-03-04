@@ -1,30 +1,29 @@
 import { createContext, useContext, useState, ReactNode } from "react";
-import { adminCredentials } from "@/data/mockAdminData";
+
+interface User {
+  name: string;
+  role: "admin" | "patient";
+}
 
 interface AuthContextType {
   isAuthenticated: boolean;
-  user: { email: string; role: string } | null;
-  login: (email: string, password: string) => boolean;
+  user: User | null;
+  loginAsAdmin: () => void;
+  loginAsPatient: () => void;
   logout: () => void;
 }
 
 const AuthContext = createContext<AuthContextType>({} as AuthContextType);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<{ email: string; role: string } | null>(null);
+  const [user, setUser] = useState<User | null>(null);
 
-  const login = (email: string, password: string) => {
-    if (email === adminCredentials.email && password === adminCredentials.password) {
-      setUser({ email, role: "admin" });
-      return true;
-    }
-    return false;
-  };
-
+  const loginAsAdmin = () => setUser({ name: "Dr. Chimwemwe", role: "admin" });
+  const loginAsPatient = () => setUser({ name: "Grace Banda", role: "patient" });
   const logout = () => setUser(null);
 
   return (
-    <AuthContext.Provider value={{ isAuthenticated: !!user, user, login, logout }}>
+    <AuthContext.Provider value={{ isAuthenticated: !!user, user, loginAsAdmin, loginAsPatient, logout }}>
       {children}
     </AuthContext.Provider>
   );

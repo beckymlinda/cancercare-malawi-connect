@@ -19,6 +19,7 @@ import FacilityManager from "./pages/admin/FacilityManager";
 import CostEditor from "./pages/admin/CostEditor";
 import HSATracking from "./pages/admin/HSATracking";
 import Analytics from "./pages/admin/Analytics";
+import PatientDashboard from "./pages/patient/PatientDashboard";
 
 const queryClient = new QueryClient();
 
@@ -30,7 +31,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <Routes>
-            {/* Admin routes — no Navbar/Footer */}
+            {/* Admin routes */}
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<Dashboard />} />
               <Route path="patients" element={<PatientManagement />} />
@@ -39,6 +40,9 @@ const App = () => (
               <Route path="hsa" element={<HSATracking />} />
               <Route path="analytics" element={<Analytics />} />
             </Route>
+
+            {/* Patient dashboard */}
+            <Route path="/patient" element={<PatientDashboard />} />
 
             {/* Public routes */}
             <Route

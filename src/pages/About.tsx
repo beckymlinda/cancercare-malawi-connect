@@ -1,6 +1,8 @@
-import { Heart, Users, Target, Globe, Mail, Linkedin } from "lucide-react";
+import { Heart, Users, Target, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import teamFrank from "@/assets/team-frank.jpg";
+import teamLusungu from "@/assets/team-lusungu.jpg";
 
 const About = () => {
   return (
@@ -62,11 +64,13 @@ const About = () => {
         <div className="grid gap-6 sm:grid-cols-2">
           {/* Frank */}
           <div className="rounded-lg border bg-card p-6">
-            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground font-display font-bold text-lg">
-              FN
-            </div>
-            <h3 className="font-display text-base font-bold text-foreground">Frank Nkhwazi</h3>
-            <p className="text-xs font-semibold text-primary">Project Lead</p>
+            <img
+              src={teamFrank}
+              alt="Frank Nkhwazi"
+              className="mb-4 h-32 w-32 rounded-full object-cover mx-auto"
+            />
+            <h3 className="font-display text-base font-bold text-foreground text-center">Frank Nkhwazi</h3>
+            <p className="text-xs font-semibold text-primary text-center">Project Lead</p>
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
               Frank Nkhwazi is the visionary behind the Malawi Cancer Compass. With a deep commitment to leveraging technology for public health, Frank leads the charge in creating digital solutions that bridge gaps in cancer care across Malawi. His leadership drives the project's mission to ensure no patient is left navigating the system alone.
             </p>
@@ -74,13 +78,15 @@ const About = () => {
 
           {/* Lusungu */}
           <div className="rounded-lg border bg-card p-6">
-            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-secondary-foreground font-display font-bold text-lg">
-              LA
-            </div>
-            <h3 className="font-display text-base font-bold text-foreground">Lusungu Ali</h3>
-            <p className="text-xs font-semibold text-primary">Histopathology Laboratory Scientist</p>
+            <img
+              src={teamLusungu}
+              alt="Lusungu Ali"
+              className="mb-4 h-32 w-32 rounded-full object-cover mx-auto"
+            />
+            <h3 className="font-display text-base font-bold text-foreground text-center">Lusungu Ali</h3>
+            <p className="text-xs font-semibold text-primary text-center">Histopathology Laboratory Scientist</p>
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              Based in Blantyre, Lusungu Ali stands at a critical junction in the cancer care pathway. As a young, female histopathology scientist, she sees the slides — and she sees the system's failures. She embodies a commitment to gender equality and youth empowerment, standing at the forefront of a national movement to use digital technology to solve a real-world problem that disproportionately affects women. Lusungu is proof that investing in African human capital yields African-led solutions.
+              Based in Blantyre, Lusungu Ali stands at a critical junction in the cancer care pathway. As a young, female histopathology scientist, she sees the slides — and she sees the system's failures. She embodies a commitment to gender equality and youth empowerment, standing at the forefront of a national movement to use digital technology to solve a real-world problem that disproportionately affects women.
             </p>
           </div>
         </div>
@@ -95,9 +101,11 @@ const About = () => {
             Your donation helps us map more services, reach more communities, and save more lives through early detection.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button size="lg" className="rounded-full bg-card text-foreground font-bold hover:bg-card/90">
-              Donate Now
-            </Button>
+            <Link to="/donate">
+              <Button size="lg" className="rounded-full bg-card text-foreground font-bold hover:bg-card/90">
+                Donate Now
+              </Button>
+            </Link>
             <Link to="/events">
               <Button size="lg" variant="outline" className="rounded-full border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 font-bold">
                 Volunteer

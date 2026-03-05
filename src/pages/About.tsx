@@ -1,0 +1,113 @@
+import { Heart, Users, Target, Globe, Mail, Linkedin } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+
+const About = () => {
+  return (
+    <div className="flex flex-col">
+      {/* Hero */}
+      <section className="bg-primary py-16 text-primary-foreground">
+        <div className="container max-w-3xl text-center">
+          <h1 className="font-display text-3xl font-extrabold sm:text-4xl">About Malawi Cancer Compass</h1>
+          <p className="mt-4 text-base text-primary-foreground/80">
+            Malawi's first comprehensive digital directory and navigation platform for cancer services.
+          </p>
+        </div>
+      </section>
+
+      {/* Executive Summary */}
+      <section className="container max-w-3xl py-12">
+        <h2 className="font-display text-xl font-bold text-foreground sm:text-2xl">Our Mission</h2>
+        <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
+          <p>
+            Malawi's greatest asset is its people. However, the rising burden of Non-Communicable Diseases, particularly cancer, threatens to undermine the country's human capital and economic productivity. Patients — especially women — lose months of work, deplete family savings, and face catastrophic health expenditures due to a fragmented, opaque cancer care system.
+          </p>
+          <p>
+            The <strong className="text-foreground">Malawi Cancer Compass</strong> proposes a bold, scalable solution: the nation's first comprehensive digital directory and navigation platform for cancer services. By mapping every screening centre, diagnostic lab, treatment facility, palliative care and psychosocial support provider, this platform transforms a confusing, costly patient journey into a clear, affordable pathway.
+          </p>
+          <p>
+            This project directly prioritises improving the quality of life for the people of Malawi through digital health innovation, placing Malawi at the edge of a national digital transformation.
+          </p>
+        </div>
+      </section>
+
+      {/* Impact Pillars */}
+      <section className="bg-muted/50 py-12">
+        <div className="container max-w-3xl">
+          <h2 className="mb-6 font-display text-xl font-bold text-foreground sm:text-2xl">What We Do</h2>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {[
+              { icon: Target, title: "Navigate Care", desc: "We map every cancer service so patients find the right care at the right time." },
+              { icon: Globe, title: "Digital Innovation", desc: "A mobile-first platform built for low-bandwidth environments across Malawi." },
+              { icon: Heart, title: "Reduce Costs", desc: "Transparent cost estimates so families can plan without financial surprise." },
+            ].map((item) => (
+              <div key={item.title} className="rounded-lg border bg-card p-5">
+                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-accent">
+                  <item.icon className="h-5 w-5 text-accent-foreground" />
+                </div>
+                <h3 className="font-display text-sm font-bold">{item.title}</h3>
+                <p className="mt-1 text-xs text-muted-foreground">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Team */}
+      <section className="container max-w-3xl py-12">
+        <h2 className="mb-6 font-display text-xl font-bold text-foreground sm:text-2xl">
+          <Users className="mr-2 inline-block h-5 w-5 text-primary" />
+          Our Team
+        </h2>
+        <div className="grid gap-6 sm:grid-cols-2">
+          {/* Frank */}
+          <div className="rounded-lg border bg-card p-6">
+            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground font-display font-bold text-lg">
+              FN
+            </div>
+            <h3 className="font-display text-base font-bold text-foreground">Frank Nkhwazi</h3>
+            <p className="text-xs font-semibold text-primary">Project Lead</p>
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+              Frank Nkhwazi is the visionary behind the Malawi Cancer Compass. With a deep commitment to leveraging technology for public health, Frank leads the charge in creating digital solutions that bridge gaps in cancer care across Malawi. His leadership drives the project's mission to ensure no patient is left navigating the system alone.
+            </p>
+          </div>
+
+          {/* Lusungu */}
+          <div className="rounded-lg border bg-card p-6">
+            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-secondary-foreground font-display font-bold text-lg">
+              LA
+            </div>
+            <h3 className="font-display text-base font-bold text-foreground">Lusungu Ali</h3>
+            <p className="text-xs font-semibold text-primary">Histopathology Laboratory Scientist</p>
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+              Based in Blantyre, Lusungu Ali stands at a critical junction in the cancer care pathway. As a young, female histopathology scientist, she sees the slides — and she sees the system's failures. She embodies a commitment to gender equality and youth empowerment, standing at the forefront of a national movement to use digital technology to solve a real-world problem that disproportionately affects women. Lusungu is proof that investing in African human capital yields African-led solutions.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Donate CTA */}
+      <section className="bg-primary py-12">
+        <div className="container max-w-xl text-center text-primary-foreground">
+          <Heart className="mx-auto mb-3 h-8 w-8" />
+          <h2 className="font-display text-xl font-bold sm:text-2xl">Support Our Mission</h2>
+          <p className="mt-2 text-sm text-primary-foreground/80">
+            Your donation helps us map more services, reach more communities, and save more lives through early detection.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Button size="lg" className="rounded-full bg-card text-foreground font-bold hover:bg-card/90">
+              Donate Now
+            </Button>
+            <Link to="/events">
+              <Button size="lg" variant="outline" className="rounded-full border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 font-bold">
+                Volunteer
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default About;

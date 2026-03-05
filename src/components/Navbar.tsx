@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone, Heart, LogIn, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, Heart, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -8,6 +8,7 @@ const navLinks = [
   { to: "/centers", label: "FIND SERVICES" },
   { to: "/learn", label: "WHAT IS CANCER" },
   { to: "/events", label: "OUTREACH" },
+  { to: "/blog", label: "BLOG" },
   { to: "/about", label: "ABOUT" },
 ];
 
@@ -55,13 +56,7 @@ const Navbar = () => {
               {isAuthenticated ? "Dashboard" : "Login"}
             </Button>
           </Link>
-          <a href="tel:+2651755555">
-            <Button size="sm" className="hidden gap-1.5 rounded-full bg-destructive px-5 text-xs font-bold uppercase text-destructive-foreground hover:bg-destructive/90 sm:flex">
-              <Phone className="h-3.5 w-3.5" />
-              Emergency
-            </Button>
-          </a>
-          <Link to="/about">
+          <Link to="/donate">
             <Button size="sm" className="hidden gap-1.5 rounded-full bg-primary px-5 text-xs font-bold uppercase text-primary-foreground hover:bg-primary/90 lg:flex">
               <Heart className="h-3.5 w-3.5" />
               Donate
@@ -94,12 +89,7 @@ const Navbar = () => {
             </Link>
           ))}
           <div className="mt-3 flex flex-col gap-2">
-            <a href="tel:+2651755555">
-              <Button variant="destructive" className="w-full gap-2 rounded-full font-bold uppercase">
-                <Phone className="h-4 w-4" /> Emergency
-              </Button>
-            </a>
-            <Link to="/about" onClick={() => setOpen(false)}>
+            <Link to="/donate" onClick={() => setOpen(false)}>
               <Button className="w-full gap-2 rounded-full font-bold uppercase">
                 <Heart className="h-4 w-4" /> Donate
               </Button>

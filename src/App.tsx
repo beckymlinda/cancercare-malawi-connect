@@ -13,6 +13,8 @@ import Learn from "./pages/Learn";
 import Events from "./pages/Events";
 import Login from "./pages/Login";
 import About from "./pages/About";
+import Donate from "./pages/Donate";
+import Blog from "./pages/Blog";
 import NotFound from "./pages/NotFound";
 import AdminLayout from "./pages/admin/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard";
@@ -60,8 +62,9 @@ const App = () => (
                       <Route path="/learn" element={<Learn />} />
                       <Route path="/events" element={<Events />} />
                       <Route path="/about" element={<About />} />
+                      <Route path="/donate" element={<Donate />} />
+                      <Route path="/blog" element={<Blog />} />
                       <Route path="/login" element={<Login />} />
-                      <Route path="*" element={<NotFound />} />
                       <Route path="*" element={<NotFound />} />
                     </Routes>
                   </main>

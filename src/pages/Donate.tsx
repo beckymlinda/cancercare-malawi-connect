@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Heart, CreditCard, Building2, Smartphone, ChevronDown, X, Shield, Users, Globe } from "lucide-react";
+import { Heart, Shield, Users, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 
 const donors = [
@@ -33,6 +34,10 @@ const Donate = () => {
   const [selectedAmount, setSelectedAmount] = useState<number | null>(null);
   const [customAmount, setCustomAmount] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("");
+  const [donorName, setDonorName] = useState("");
+  const [donorEmail, setDonorEmail] = useState("");
+  const [donorOrg, setDonorOrg] = useState("");
+  const [isAnonymous, setIsAnonymous] = useState(false);
   const { toast } = useToast();
 
   const currencySymbol = currency === "USD" ? "$" : "MWK ";
@@ -43,11 +48,19 @@ const Donate = () => {
       toast({ title: "Please fill all fields", description: "Select an amount and payment method.", variant: "destructive" });
       return;
     }
+    if (!isAnonymous && !donorName) {
+      toast({ title: "Please enter your name", description: "Or check 'Remain anonymous'.", variant: "destructive" });
+      return;
+    }
     toast({ title: "Thank you!", description: `Your donation of ${currencySymbol}${amount.toLocaleString()} via ${paymentMethod} is being processed.` });
     setShowDonateModal(false);
     setSelectedAmount(null);
     setCustomAmount("");
     setPaymentMethod("");
+    setDonorName("");
+    setDonorEmail("");
+    setDonorOrg("");
+    setIsAnonymous(false);
   };
 
   return (
@@ -72,17 +85,14 @@ const Donate = () => {
 
       <div className="container max-w-5xl py-12">
         <div className="grid gap-10 lg:grid-cols-5">
-          {/* Left: About + Donors */}
           <div className="lg:col-span-3 space-y-10">
-            {/* About */}
             <div>
               <h2 className="font-display text-xl font-bold text-foreground">About This Cause</h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                The Malawi Cancer Compass is the nation's first comprehensive digital directory for cancer services. Your donations help us map screening centres, diagnostic labs, treatment facilities, and support providers — transforming a confusing patient journey into a clear, affordable pathway.
+                MuniWaCancer is the nation's first comprehensive digital directory for cancer services. Your donations help us map screening centres, diagnostic labs, treatment facilities, and support providers — transforming a confusing patient journey into a clear, affordable pathway.
               </p>
             </div>
 
-            {/* Trust badges */}
             <div className="grid grid-cols-3 gap-4 rounded-lg border bg-card p-4">
               {[
                 { icon: Shield, label: "No platform fees" },
@@ -96,7 +106,6 @@ const Donate = () => {
               ))}
             </div>
 
-            {/* Donors */}
             <div>
               <h2 className="font-display text-xl font-bold text-foreground">Recent Donations</h2>
               <div className="mt-4 divide-y rounded-lg border bg-card">
@@ -116,30 +125,20 @@ const Donate = () => {
             </div>
           </div>
 
-          {/* Right: Fundraisers + CTA */}
           <div className="lg:col-span-2 space-y-8">
-            {/* Give Now card */}
             <div className="rounded-lg border bg-card p-6 text-center">
-              <p className="text-sm text-muted-foreground">Support this cause by donating or fundraising today — every contribution helps make a difference!</p>
-              <Button
-                onClick={() => setShowDonateModal(true)}
-                className="mt-4 w-full rounded-full font-bold text-base"
-                size="lg"
-              >
+              <p className="text-sm text-muted-foreground">Support this cause — every contribution makes a difference!</p>
+              <Button onClick={() => setShowDonateModal(true)} className="mt-4 w-full rounded-full font-bold text-base" size="lg">
                 Give Now
               </Button>
             </div>
 
-            {/* Be a fundraiser */}
             <div className="rounded-lg border bg-card p-6">
               <h3 className="font-display text-base font-bold text-foreground">Be a Fundraiser</h3>
               <p className="mt-2 text-xs text-muted-foreground">Create your own fundraising page and help support this cause.</p>
-              <Button variant="outline" className="mt-4 w-full rounded-full font-bold">
-                Start Fundraising
-              </Button>
+              <Button variant="outline" className="mt-4 w-full rounded-full font-bold">Start Fundraising</Button>
             </div>
 
-            {/* Fundraisers */}
             <div>
               <h3 className="font-display text-base font-bold text-foreground mb-3">Active Fundraisers</h3>
               <div className="space-y-3">
@@ -168,19 +167,45 @@ const Donate = () => {
 
       {/* Donate Modal */}
       <Dialog open={showDonateModal} onOpenChange={setShowDonateModal}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="font-display text-xl text-center">Donation Amount</DialogTitle>
+            <DialogTitle className="font-display text-xl text-center">Make a Donation</DialogTitle>
           </DialogHeader>
 
           <div className="space-y-5 pt-2">
+            {/* Donor Info */}
+            <div className="space-y-3">
+              <div className="flex items-center gap-2">
+                <Checkbox
+                  id="anonymous"
+                  checked={isAnonymous}
+                  onCheckedChange={(checked) => setIsAnonymous(checked as boolean)}
+                />
+                <Label htmlFor="anonymous" className="text-sm font-medium">Remain anonymous</Label>
+              </div>
+              {!isAnonymous && (
+                <>
+                  <div>
+                    <Label className="text-xs font-semibold text-muted-foreground">Your Name *</Label>
+                    <Input value={donorName} onChange={(e) => setDonorName(e.target.value)} placeholder="Full name" className="mt-1" />
+                  </div>
+                  <div>
+                    <Label className="text-xs font-semibold text-muted-foreground">Email</Label>
+                    <Input value={donorEmail} onChange={(e) => setDonorEmail(e.target.value)} placeholder="email@example.com" className="mt-1" />
+                  </div>
+                  <div>
+                    <Label className="text-xs font-semibold text-muted-foreground">Organisation (optional)</Label>
+                    <Input value={donorOrg} onChange={(e) => setDonorOrg(e.target.value)} placeholder="Organisation name" className="mt-1" />
+                  </div>
+                </>
+              )}
+            </div>
+
             {/* Currency */}
             <div>
               <Label className="text-xs font-semibold text-muted-foreground">Currency</Label>
               <Select value={currency} onValueChange={(v) => { setCurrency(v); setSelectedAmount(null); setCustomAmount(""); }}>
-                <SelectTrigger className="mt-1">
-                  <SelectValue />
-                </SelectTrigger>
+                <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="USD">USD - US Dollars</SelectItem>
                   <SelectItem value="MWK">MWK - Malawi Kwacha</SelectItem>
@@ -224,9 +249,7 @@ const Donate = () => {
             <div>
               <Label className="text-xs font-semibold text-muted-foreground">Payment Method</Label>
               <Select value={paymentMethod} onValueChange={setPaymentMethod}>
-                <SelectTrigger className="mt-1">
-                  <SelectValue placeholder="Select payment method" />
-                </SelectTrigger>
+                <SelectTrigger className="mt-1"><SelectValue placeholder="Select payment method" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="PayPal">PayPal</SelectItem>
                   <SelectItem value="Bank Transfer">Bank Transfer</SelectItem>

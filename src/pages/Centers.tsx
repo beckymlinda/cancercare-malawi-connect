@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { MapPin } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 import { cancerCenters } from "@/data/centers";
 import CenterCard from "@/components/CenterCard";
 import SearchFilters from "@/components/SearchFilters";
@@ -7,9 +8,11 @@ import EmergencyBanner from "@/components/EmergencyBanner";
 import centerHospital from "@/assets/center-hospital.jpg";
 
 const CentersPage = () => {
+  const [searchParams] = useSearchParams();
+  const typeFilter = searchParams.get("type");
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState("all");
-  const [service, setService] = useState("all");
+  const [service, setService] = useState(typeFilter === "psychosocial" ? "Psychosocial Support" : "all");
 
   const filtered = useMemo(() => {
     return cancerCenters.filter((c) => {
@@ -26,17 +29,18 @@ const CentersPage = () => {
 
   return (
     <div className="container py-8">
-      {/* Hero Banner */}
       <div className="relative mb-8 overflow-hidden rounded-xl">
         <img src={centerHospital} alt="Cancer treatment facility in Malawi" className="h-48 w-full object-cover sm:h-64" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
         <div className="absolute bottom-0 left-0 p-6">
           <h1 className="flex items-center gap-2 font-display text-2xl font-bold text-white sm:text-3xl">
             <MapPin className="h-6 w-6" />
-            Cancer Centers Directory
+            Cancer Services Directory
           </h1>
           <p className="mt-1 text-sm text-white/80">
-            Find cancer screening and treatment facilities across Malawi
+            {typeFilter === "psychosocial"
+              ? "Psychosocial support & mental health services across Malawi"
+              : "Find cancer screening and treatment facilities across Malawi"}
           </p>
         </div>
       </div>
@@ -53,7 +57,7 @@ const CentersPage = () => {
       </div>
 
       <p className="mb-4 text-sm text-muted-foreground">
-        {filtered.length} center{filtered.length !== 1 ? "s" : ""} found
+        {filtered.length} institution{filtered.length !== 1 ? "s" : ""} found
       </p>
 
       {filtered.length > 0 ? (
@@ -65,7 +69,7 @@ const CentersPage = () => {
       ) : (
         <div className="rounded-lg border bg-muted/50 p-10 text-center">
           <MapPin className="mx-auto mb-3 h-8 w-8 text-muted-foreground" />
-          <p className="font-medium">No centers match your search</p>
+          <p className="font-medium">No institutions match your search</p>
           <p className="mt-1 text-sm text-muted-foreground">Try adjusting your filters</p>
         </div>
       )}

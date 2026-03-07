@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { Search, MapPin, Stethoscope, BookOpen, Calendar, ChevronRight, ChevronLeft, Heart, HandHeart } from "lucide-react";
+import { Search, MapPin, Stethoscope, BookOpen, ChevronRight, ChevronLeft, Heart, Newspaper, Users, Building2, Brain } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cancerCenters } from "@/data/centers";
@@ -14,22 +14,36 @@ import hopeFamily from "@/assets/hope-family.jpg";
 import hsaVisit from "@/assets/hsa-visit.jpg";
 
 const slides = [
-  { image: slider1, title: "Find Cancer Screening Near You", desc: "Malawi's trusted platform to locate cancer care centers and access life-saving screening." },
+  { image: slider1, title: "Find Cancer Services Near You", desc: "Malawi's trusted platform to locate cancer care centres and access life-saving screening." },
   { image: slider2, title: "Mobile Clinics Reaching Every Village", desc: "Our outreach teams bring cancer screening to rural communities across Malawi." },
-  { image: slider3, title: "Join the Fight Against Cancer", desc: "Volunteer with community health workers and help save lives through early detection." },
+  { image: slider3, title: "Your Compass for Cancer Care", desc: "MuniWaCancer — a beacon of hope for comprehensive cancer care in Malawi." },
 ];
 
 const stats = [
-  { label: "Cancer Centers", value: "19" },
+  { label: "Institutions Listed", value: "19" },
   { label: "Regions Covered", value: "3" },
   { label: "Services Available", value: "7" },
 ];
 
 const quickActions = [
-  { icon: MapPin, label: "Find Nearest Center", desc: "Locate screening near you", to: "/centers" },
+  { icon: MapPin, label: "Find Services", desc: "Locate screening near you", to: "/centers" },
   { icon: Stethoscope, label: "Cancer Types", desc: "Learn about different cancers", to: "/learn" },
-  { icon: Calendar, label: "Outreach Events", desc: "Mobile screening schedules", to: "/events" },
-  { icon: BookOpen, label: "Cancer Education", desc: "Signs, myths & facts", to: "/learn" },
+  { icon: Brain, label: "Psychosocial Support", desc: "Mental health & counselling", to: "/centers?type=psychosocial" },
+  { icon: BookOpen, label: "Resources", desc: "Education, news & campaigns", to: "/learn" },
+];
+
+const communityOrgs = [
+  { name: "Partners In Health (PIH)", desc: "Delivering comprehensive cancer care and treatment support across Malawi.", type: "International NGO" },
+  { name: "Médecins Sans Frontières (MSF)", desc: "Providing emergency medical aid including cancer screening in underserved areas.", type: "International NGO" },
+  { name: "ThinkPink Malawi", desc: "Raising breast cancer awareness and supporting early detection campaigns.", type: "Foundation" },
+  { name: "Cancer Survivors Quest", desc: "Empowering cancer survivors through peer support and advocacy programmes.", type: "Charity" },
+  { name: "WOCACA", desc: "Women's Coalition Against Cancer — fighting gender disparities in cancer care.", type: "Coalition" },
+];
+
+const newsUpdates = [
+  { title: "Mobile Screening Reaches 5,000 in Mangochi", date: "Feb 2026", excerpt: "Our partnership with local HSAs brought cervical cancer screening to 12 villages." },
+  { title: "New Palliative Care Services in Northern Region", date: "Jan 2026", excerpt: "Three district hospitals now offer pain management and counselling for cancer patients." },
+  { title: "MuniWaCancer Platform Launch", date: "Dec 2025", excerpt: "Malawi's first digital cancer services directory goes live, mapping 19 institutions." },
 ];
 
 const Index = () => {
@@ -60,11 +74,11 @@ const Index = () => {
         {slides.map((slide, i) => (
           <div
             key={i}
-            className="absolute inset-0 transition-opacity duration-700"
+            className={`absolute inset-0 transition-opacity duration-700 ${i > 0 ? "hidden sm:block" : ""}`}
             style={{ opacity: i === currentSlide ? 1 : 0 }}
           >
             <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${slide.image})` }} />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/20 to-transparent" />
           </div>
         ))}
 
@@ -80,7 +94,7 @@ const Index = () => {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search by district, city, or center..."
+                placeholder="Search by district, city, or centre..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="h-12 bg-card pl-9 text-base shadow-lg"
@@ -93,17 +107,7 @@ const Index = () => {
             </Link>
           </div>
 
-          {/* Donate & Volunteer */}
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button size="lg" className="gap-2 bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-lg">
-              <Heart className="h-4 w-4" /> Donate Now
-            </Button>
-            <Button size="lg" variant="outline" className="gap-2 border-white/40 bg-white/10 text-white backdrop-blur hover:bg-white/20 shadow-lg">
-              <HandHeart className="h-4 w-4" /> Volunteer
-            </Button>
-          </div>
-
-          <div className="mt-6 flex justify-center gap-6 sm:gap-10">
+          <div className="mt-8 flex justify-center gap-6 sm:gap-10">
             {stats.map((s) => (
               <div key={s.label} className="text-center">
                 <div className="font-display text-2xl font-extrabold text-white">{s.value}</div>
@@ -121,7 +125,6 @@ const Index = () => {
           <ChevronRight className="h-5 w-5" />
         </button>
 
-        {/* Dots */}
         <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-2">
           {slides.map((_, i) => (
             <button
@@ -157,16 +160,17 @@ const Index = () => {
         <EmergencyBanner />
       </section>
 
-      {/* Centers Preview */}
+      {/* Featured Institutions */}
       <section className="container py-12">
         <div className="mb-6 flex items-center justify-between">
           <h2 className="font-display text-xl font-bold sm:text-2xl">
-            {search.trim() ? "Search Results" : "Featured Centers"}
+            {search.trim() ? "Search Results" : "Featured Institutions"}
           </h2>
           <Link to="/centers" className="flex items-center gap-1 text-sm font-medium text-primary hover:underline">
             View All <ChevronRight className="h-4 w-4" />
           </Link>
         </div>
+        <p className="mb-4 text-xs text-muted-foreground">Treatment Centres · Histopathology Labs · Screening Facilities</p>
         {filteredCenters.length > 0 ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filteredCenters.map((c) => (
@@ -175,9 +179,36 @@ const Index = () => {
           </div>
         ) : (
           <div className="rounded-lg border bg-muted/50 p-8 text-center">
-            <p className="text-muted-foreground">No centers found for "{search}". Try a different search term.</p>
+            <p className="text-muted-foreground">No institutions found for "{search}". Try a different search term.</p>
           </div>
         )}
+      </section>
+
+      {/* Community Organizations */}
+      <section className="bg-muted/30 py-12">
+        <div className="container">
+          <h2 className="mb-2 text-center font-display text-xl font-bold sm:text-2xl">
+            <Users className="mr-2 inline-block h-5 w-5 text-primary" />
+            Community Organizations
+          </h2>
+          <p className="mb-6 text-center text-sm text-muted-foreground">Charities, foundations & partners supporting cancer care in Malawi</p>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {communityOrgs.map((org) => (
+              <div key={org.name} className="rounded-lg border bg-card p-5 shadow-card">
+                <div className="mb-2 flex items-center gap-2">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10">
+                    <Building2 className="h-4 w-4 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-sm font-bold">{org.name}</h3>
+                    <span className="text-[10px] font-semibold text-primary">{org.type}</span>
+                  </div>
+                </div>
+                <p className="text-xs text-muted-foreground">{org.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Community Impact */}
@@ -210,22 +241,48 @@ const Index = () => {
         </div>
       </section>
 
+      {/* News & Updates */}
+      <section className="bg-muted/30 py-12">
+        <div className="container">
+          <h2 className="mb-6 text-center font-display text-xl font-bold sm:text-2xl">
+            <Newspaper className="mr-2 inline-block h-5 w-5 text-primary" />
+            News & Updates
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {newsUpdates.map((news) => (
+              <div key={news.title} className="rounded-lg border bg-card p-5 shadow-card">
+                <span className="text-[11px] font-semibold text-primary">{news.date}</span>
+                <h3 className="mt-1 font-display text-sm font-bold">{news.title}</h3>
+                <p className="mt-2 text-xs text-muted-foreground">{news.excerpt}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 text-center">
+            <Link to="/blog">
+              <Button variant="outline" className="gap-2 rounded-full">
+                Read More Stories <ChevronRight className="h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="bg-accent/50 py-12">
         <div className="container text-center">
           <h2 className="font-display text-xl font-bold sm:text-2xl">Early Detection Saves Lives</h2>
           <p className="mx-auto mt-2 max-w-lg text-sm text-muted-foreground">
-            Cancer screening can detect cancer early when treatment is most effective. Find a screening center near you today.
+            Cancer screening can detect cancer early when treatment is most effective. Find a screening centre near you today.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link to="/centers">
               <Button size="lg" className="gap-2 bg-hero-gradient text-primary-foreground">
-                <MapPin className="h-4 w-4" /> Find Nearest Center
+                <MapPin className="h-4 w-4" /> Find Nearest Centre
               </Button>
             </Link>
             <Link to="/learn">
               <Button size="lg" variant="outline" className="gap-2">
-                <BookOpen className="h-4 w-4" /> Learn About Cancer
+                <BookOpen className="h-4 w-4" /> Learning Resources
               </Button>
             </Link>
           </div>

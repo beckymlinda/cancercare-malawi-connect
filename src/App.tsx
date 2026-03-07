@@ -10,10 +10,11 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import Index from "./pages/Index";
 import Centers from "./pages/Centers";
 import Learn from "./pages/Learn";
-import Events from "./pages/Events";
+import Projects from "./pages/Projects";
 import Login from "./pages/Login";
 import About from "./pages/About";
 import Donate from "./pages/Donate";
+import Volunteer from "./pages/Volunteer";
 import Blog from "./pages/Blog";
 import NotFound from "./pages/NotFound";
 import AdminLayout from "./pages/admin/AdminLayout";
@@ -60,9 +61,10 @@ const App = () => (
                       <Route path="/" element={<Index />} />
                       <Route path="/centers" element={<Centers />} />
                       <Route path="/learn" element={<Learn />} />
-                      <Route path="/events" element={<Events />} />
+                      <Route path="/projects" element={<Projects />} />
                       <Route path="/about" element={<About />} />
                       <Route path="/donate" element={<Donate />} />
+                      <Route path="/volunteer" element={<Volunteer />} />
                       <Route path="/blog" element={<Blog />} />
                       <Route path="/login" element={<Login />} />
                       <Route path="*" element={<NotFound />} />

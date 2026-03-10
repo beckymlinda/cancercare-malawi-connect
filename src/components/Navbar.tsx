@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import logo from "@/assets/logo.jpeg";
 import { Menu, X, Heart, LogIn, ChevronDown, Phone, Mail, MessageCircle, HelpCircle, HandHeart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";

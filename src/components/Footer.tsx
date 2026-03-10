@@ -1,5 +1,6 @@
 import { Phone, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
+import logo from "@/assets/logo.jpeg";
 
 const Footer = () => (
   <footer className="border-t bg-card">
@@ -7,9 +8,7 @@ const Footer = () => (
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="mb-3 flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-hero-gradient">
-              <span className="text-sm font-extrabold text-primary-foreground">M</span>
-            </div>
+            <img src={logo} alt="MuniwaCancer logo" className="h-8 w-8 rounded-full object-cover" />
             <span className="font-display text-sm font-bold">MuniWaCancer</span>
           </div>
           <p className="text-sm text-muted-foreground">

@@ -273,4 +273,4 @@ export const cancerCenters: CancerCenter[] = [
 
 export const regions = ["Central", "Northern", "Southern"];
 export const districts = [...new Set(cancerCenters.map(c => c.district))].sort();
-export const serviceTypes = ["Screening", "Chemotherapy", "Radiotherapy", "Biopsy", "Surgery", "Palliative Care", "Referral"];
+export const serviceTypes = ["Screening", "Chemotherapy", "Radiotherapy", "Biopsy", "Surgery", "Palliative Care"];

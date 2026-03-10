@@ -8,7 +8,7 @@ interface CenterCardProps {
 }
 
 const CenterCard = ({ center }: CenterCardProps) => (
-  <div className="group rounded-lg border bg-card p-5 shadow-card transition-all hover:shadow-card-hover">
+  <div className="group rounded-lg border bg-card p-5 shadow-card transition-all hover:shadow-card-hover glow-hover">
     <div className="mb-3 flex items-start justify-between gap-2">
       <div>
         <h3 className="font-display text-base font-bold leading-snug">{center.name}</h3>

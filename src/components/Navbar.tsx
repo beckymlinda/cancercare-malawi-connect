@@ -29,7 +29,7 @@ const Navbar = () => {
               <span className="text-lg font-extrabold text-primary-foreground">M</span>
             </div>
             <div className="leading-tight">
-              <span className="font-display text-lg font-extrabold text-foreground tracking-tight">MuniWaCancer</span>
+              <span className="font-display text-lg font-extrabold text-foreground tracking-tight text-gradient">MuniWaCancer</span>
               <span className="block text-[10px] font-medium text-muted-foreground tracking-wide">Your compass for cancer care in Malawi</span>
             </div>
           </Link>
@@ -121,7 +121,7 @@ const Navbar = () => {
               Need Help
             </Button>
             <Link to={isAuthenticated ? (user?.role === "admin" ? "/admin" : "/patient") : "/login"}>
-              <Button size="sm" variant="ghost" className="hidden gap-1.5 text-xs font-semibold uppercase sm:flex">
+              <Button size="sm" variant="ghost" className="hidden gap-1.5 text-xs font-semibold uppercase sm:flex glow-hover">
                 <LogIn className="h-3.5 w-3.5" />
                 {isAuthenticated ? "Dashboard" : "Login"}
               </Button>

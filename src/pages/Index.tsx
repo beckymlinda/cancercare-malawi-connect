@@ -7,7 +7,6 @@ import { cancerCenters } from "@/data/centers";
 import CenterCard from "@/components/CenterCard";
 import EmergencyBanner from "@/components/EmergencyBanner";
 import slider1 from "@/assets/slider-1.jpg";
-import slider2 from "@/assets/slider-2.jpg";
 import slider3 from "@/assets/slider-3.jpg";
 import communityAwareness from "@/assets/community-awareness.jpg";
 import hopeFamily from "@/assets/hope-family.jpg";
@@ -15,7 +14,6 @@ import hsaVisit from "@/assets/hsa-visit.jpg";
 
 const slides = [
   { image: slider1, title: "Find Cancer Services Near You", desc: "Malawi's trusted platform to locate cancer care centres and access life-saving screening." },
-  { image: slider2, title: "Mobile Clinics Reaching Every Village", desc: "Our outreach teams bring cancer screening to rural communities across Malawi." },
   { image: slider3, title: "Your Compass for Cancer Care", desc: "MuniWaCancer — a beacon of hope for comprehensive cancer care in Malawi." },
 ];
 
@@ -65,7 +63,7 @@ const Index = () => {
           c.district.toLowerCase().includes(search.toLowerCase()) ||
           c.region.toLowerCase().includes(search.toLowerCase())
       )
-    : cancerCenters.slice(0, 6);
+    : cancerCenters.slice(0, 3);
 
   return (
     <div className="flex flex-col">
@@ -101,7 +99,7 @@ const Index = () => {
               />
             </div>
             <Link to="/centers">
-              <Button size="lg" className="h-12 bg-card text-foreground shadow-lg hover:bg-muted">
+              <Button size="lg" className="h-12 bg-card text-foreground shadow-lg hover:bg-muted glow-hover">
                 <MapPin className="mr-1.5 h-4 w-4" /> Find
               </Button>
             </Link>
@@ -143,7 +141,7 @@ const Index = () => {
             <Link
               key={a.label}
               to={a.to}
-              className="group flex flex-col items-center gap-2 rounded-lg border bg-card p-4 shadow-card transition-all hover:shadow-card-hover sm:p-5"
+              className="group flex flex-col items-center gap-2 rounded-lg border bg-card p-4 shadow-card transition-all hover:shadow-card-hover glow-hover sm:p-5"
             >
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent">
                 <a.icon className="h-5 w-5 text-accent-foreground" />
@@ -162,17 +160,19 @@ const Index = () => {
 
       {/* Featured Institutions */}
       <section className="container py-12">
-        <div className="mb-6 flex items-center justify-between">
-          <h2 className="font-display text-xl font-bold sm:text-2xl">
-            {search.trim() ? "Search Results" : "Featured Institutions"}
+        <div className="mb-8 text-center">
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">
+            {search.trim() ? "Search Results" : "Featured Cancer Care Centers"}
           </h2>
-          <Link to="/centers" className="flex items-center gap-1 text-sm font-medium text-primary hover:underline">
-            View All <ChevronRight className="h-4 w-4" />
-          </Link>
+          <p className="mt-2 text-muted-foreground">
+            {search.trim() 
+              ? `Found ${filteredCenters.length} institution${filteredCenters.length !== 1 ? 's' : ''} matching "${search}"`
+              : "Discover trusted institutions providing comprehensive cancer care across Malawi"
+            }
+          </p>
         </div>
-        <p className="mb-4 text-xs text-muted-foreground">Treatment Centres · Histopathology Labs · Screening Facilities</p>
         {filteredCenters.length > 0 ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredCenters.map((c) => (
               <CenterCard key={c.id} center={c} />
             ))}
@@ -180,6 +180,15 @@ const Index = () => {
         ) : (
           <div className="rounded-lg border bg-muted/50 p-8 text-center">
             <p className="text-muted-foreground">No institutions found for "{search}". Try a different search term.</p>
+          </div>
+        )}
+        {!search.trim() && (
+          <div className="mt-8 text-center">
+            <Link to="/centers">
+              <Button variant="outline" size="lg" className="gap-2 rounded-full glow-hover">
+                <MapPin className="h-4 w-4" /> Explore All Centers
+              </Button>
+            </Link>
           </div>
         )}
       </section>

@@ -26,9 +26,7 @@ const Navbar = () => {
         <div className="container flex h-16 items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-hero-gradient">
-              <span className="text-lg font-extrabold text-primary-foreground">M</span>
-            </div>
+            <img src={logo} alt="MuniwaCancer logo" className="h-10 w-10 rounded-full object-cover" />
             <div className="leading-tight">
               <span className="font-display text-lg font-extrabold text-foreground tracking-tight text-gradient">MuniWaCancer</span>
               <span className="block text-[10px] font-medium text-muted-foreground tracking-wide">Your compass for cancer care in Malawi</span>

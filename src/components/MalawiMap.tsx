@@ -55,18 +55,18 @@ const MalawiMap = () => {
 
       {/* Popup */}
       {selected && (
-        <div className="absolute left-1/2 top-1/2 z-30 w-64 -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-white p-4 shadow-xl">
-          <button onClick={() => setSelected(null)} className="absolute right-2 top-2 text-gray-400 hover:text-gray-700">
+        <div className="absolute left-1/2 top-1/2 z-30 w-64 -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-card p-4 shadow-xl">
+          <button onClick={() => setSelected(null)} className="absolute right-2 top-2 text-muted-foreground hover:text-foreground">
             <X className="h-4 w-4" />
           </button>
-          <h4 className="mb-2 font-display text-sm font-bold text-gray-900">
+          <h4 className="mb-2 font-display text-sm font-bold text-foreground">
             {selected.length === 1 ? selected[0].district : `${selected[0].district} District`}
           </h4>
           <div className="max-h-48 space-y-2 overflow-y-auto">
             {selected.map(c => (
-              <div key={c.id} className="rounded border border-gray-100 bg-gray-50 p-2">
-                <p className="text-xs font-semibold text-gray-800">{c.name}</p>
-                <p className="mt-0.5 text-[10px] text-gray-500">{c.services.slice(0, 3).join(" · ")}</p>
+              <div key={c.id} className="rounded border bg-muted/50 p-2">
+                <p className="text-xs font-semibold text-foreground">{c.name}</p>
+                <p className="mt-0.5 text-[10px] text-muted-foreground">{c.services.slice(0, 3).join(" · ")}</p>
                 <Link to="/centers" className="mt-1 inline-flex items-center gap-1 text-[10px] font-semibold text-primary hover:underline">
                   <MapPin className="h-3 w-3" /> View Details
                 </Link>

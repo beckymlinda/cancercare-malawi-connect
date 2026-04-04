@@ -11,10 +11,7 @@ import communityAwareness from "@/assets/community-awareness.jpg";
 import hopeFamily from "@/assets/hope-family.jpg";
 import hsaVisit from "@/assets/hsa-visit.jpg";
 
-const slides = [
-  { type: "map" as const, title: "Explore Cancer Services Across Malawi", desc: "Click on any location to discover available cancer care centres near you." },
-  { type: "image" as const, image: slider3, title: "Your Compass for Cancer Care", desc: "MuniWaCancer — a beacon of hope for comprehensive cancer care in Malawi." },
-];
+const heroSlide = { title: "Explore Cancer Services Across Malawi", desc: "Click on any location to discover available cancer care centres near you." };
 
 const stats = [
   { label: "Institutions Listed", value: "19" },

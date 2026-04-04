@@ -9,9 +9,6 @@ import MalawiMap from "@/components/MalawiMap";
 import communityAwareness from "@/assets/community-awareness.jpg";
 import hopeFamily from "@/assets/hope-family.jpg";
 import hsaVisit from "@/assets/hsa-visit.jpg";
-import communityAwareness from "@/assets/community-awareness.jpg";
-import hopeFamily from "@/assets/hope-family.jpg";
-import hsaVisit from "@/assets/hsa-visit.jpg";
 
 const heroSlide = { title: "Explore Cancer Services Across Malawi", desc: "Click on any location to discover available cancer care centres near you." };
 

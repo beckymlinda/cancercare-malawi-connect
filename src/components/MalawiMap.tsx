@@ -46,10 +46,10 @@ const MalawiMap = () => {
           style={{ top: loc.pos.top, left: loc.pos.left, transform: "translate(-50%, -50%)" }}
           title={loc.centers.map(c => c.name).join(", ")}
         >
-          <span className="flex h-4 w-4 items-center justify-center rounded-full bg-red-600 shadow-lg ring-2 ring-white transition-transform group-hover:scale-150">
-            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+          <span className="flex h-4 w-4 items-center justify-center rounded-full bg-destructive shadow-lg ring-2 ring-background transition-transform group-hover:scale-150">
+            <span className="h-1.5 w-1.5 rounded-full bg-background" />
           </span>
-          <span className="absolute -top-1 -left-1 h-6 w-6 animate-ping rounded-full bg-red-500/30" />
+          <span className="absolute -top-1 -left-1 h-6 w-6 animate-ping rounded-full bg-destructive/30" />
         </button>
       ))}
 

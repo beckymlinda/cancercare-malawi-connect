@@ -1,12 +1,14 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, MapPin, Stethoscope, BookOpen, ChevronRight, ChevronLeft, Newspaper, Users, Building2, Brain } from "lucide-react";
+import { Search, MapPin, Stethoscope, BookOpen, ChevronRight, Newspaper, Users, Building2, Brain } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cancerCenters } from "@/data/centers";
 import CenterCard from "@/components/CenterCard";
 import MalawiMap from "@/components/MalawiMap";
-import slider3 from "@/assets/slider-3.jpg";
+import communityAwareness from "@/assets/community-awareness.jpg";
+import hopeFamily from "@/assets/hope-family.jpg";
+import hsaVisit from "@/assets/hsa-visit.jpg";
 import communityAwareness from "@/assets/community-awareness.jpg";
 import hopeFamily from "@/assets/hope-family.jpg";
 import hsaVisit from "@/assets/hsa-visit.jpg";

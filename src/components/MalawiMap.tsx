@@ -6,11 +6,12 @@ import malawiMap from "@/assets/malawi-map.png";
 
 // Map lat/lng to percentage positions on the map image
 // Malawi bounds approximately: lat -9.4 to -17.1, lng 32.6 to 35.8
+// Bounds calibrated to the cropped district map image (no flag, white bg)
 const mapBounds = {
-  latMin: -17.1,
-  latMax: -9.4,
-  lngMin: 32.6,
-  lngMax: 35.8,
+  latMin: -17.15,
+  latMax: -9.35,
+  lngMin: 32.55,
+  lngMax: 36.0,
 };
 
 const toMapPos = (lat: number, lng: number) => ({

@@ -1,20 +1,19 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { Search, MapPin, Stethoscope, BookOpen, ChevronRight, ChevronLeft, Heart, Newspaper, Users, Building2, Brain } from "lucide-react";
+import { Search, MapPin, Stethoscope, BookOpen, ChevronRight, ChevronLeft, Newspaper, Users, Building2, Brain } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cancerCenters } from "@/data/centers";
 import CenterCard from "@/components/CenterCard";
-import EmergencyBanner from "@/components/EmergencyBanner";
-import slider1 from "@/assets/slider-1.jpg";
+import MalawiMap from "@/components/MalawiMap";
 import slider3 from "@/assets/slider-3.jpg";
 import communityAwareness from "@/assets/community-awareness.jpg";
 import hopeFamily from "@/assets/hope-family.jpg";
 import hsaVisit from "@/assets/hsa-visit.jpg";
 
 const slides = [
-  { image: slider1, title: "Find Cancer Services Near You", desc: "Malawi's trusted platform to locate cancer care centres and access life-saving screening." },
-  { image: slider3, title: "Your Compass for Cancer Care", desc: "MuniWaCancer — a beacon of hope for comprehensive cancer care in Malawi." },
+  { type: "map" as const, title: "Explore Cancer Services Across Malawi", desc: "Click on any location to discover available cancer care centres near you." },
+  { type: "image" as const, image: slider3, title: "Your Compass for Cancer Care", desc: "MuniWaCancer — a beacon of hope for comprehensive cancer care in Malawi." },
 ];
 
 const stats = [
@@ -52,7 +51,7 @@ const Index = () => {
   const prevSlide = () => setCurrentSlide((s) => (s - 1 + slides.length) % slides.length);
 
   useEffect(() => {
-    const timer = setInterval(nextSlide, 5000);
+    const timer = setInterval(nextSlide, 7000);
     return () => clearInterval(timer);
   }, [nextSlide]);
 
@@ -68,58 +67,102 @@ const Index = () => {
   return (
     <div className="flex flex-col">
       {/* Hero Slider */}
-      <section className="relative h-[480px] overflow-hidden sm:h-[540px]">
+      <section className="relative h-[520px] overflow-hidden sm:h-[580px]">
         {slides.map((slide, i) => (
           <div
             key={i}
-            className={`absolute inset-0 transition-opacity duration-700 ${i > 0 ? "hidden sm:block" : ""}`}
-            style={{ opacity: i === currentSlide ? 1 : 0 }}
+            className="absolute inset-0 transition-opacity duration-700"
+            style={{ opacity: i === currentSlide ? 1 : 0, pointerEvents: i === currentSlide ? "auto" : "none" }}
           >
-            <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${slide.image})` }} />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/20 to-transparent" />
+            {slide.type === "map" ? (
+              <>
+                <div className="absolute inset-0 bg-gradient-to-br from-[hsl(var(--primary)/0.15)] to-[hsl(var(--accent)/0.1)]" />
+                <div className="container relative z-10 flex h-full items-center gap-8">
+                  {/* Left: Text */}
+                  <div className="flex-1 text-left">
+                    <h1 className="font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+                      {slide.title}
+                    </h1>
+                    <p className="mt-3 max-w-md text-sm text-muted-foreground sm:text-base">
+                      {slide.desc}
+                    </p>
+                    <div className="mt-6 flex max-w-md gap-2">
+                      <div className="relative flex-1">
+                        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <Input
+                          placeholder="Search by district or centre..."
+                          value={search}
+                          onChange={(e) => setSearch(e.target.value)}
+                          className="h-11 pl-9 text-sm shadow-md border-border bg-card"
+                        />
+                      </div>
+                      <Link to="/centers">
+                        <Button size="lg" className="h-11 shadow-md">
+                          <MapPin className="mr-1.5 h-4 w-4" /> Find
+                        </Button>
+                      </Link>
+                    </div>
+                    <div className="mt-6 flex gap-6">
+                      {stats.map((s) => (
+                        <div key={s.label} className="text-center">
+                          <div className="font-display text-xl font-extrabold text-primary">{s.value}</div>
+                          <div className="text-[10px] text-muted-foreground">{s.label}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  {/* Right: Map */}
+                  <div className="hidden flex-1 sm:block">
+                    <MalawiMap />
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${slide.image})` }} />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/20 to-transparent" />
+                <div className="container relative z-10 flex h-full flex-col items-center justify-center text-center">
+                  <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+                    {slide.title}
+                  </h1>
+                  <p className="mt-4 max-w-xl text-base text-white/80 sm:text-lg">
+                    {slide.desc}
+                  </p>
+                  <div className="mx-auto mt-8 flex max-w-lg gap-2">
+                    <div className="relative flex-1">
+                      <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                      <Input
+                        placeholder="Search by district, city, or centre..."
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        className="h-12 bg-card pl-9 text-base shadow-lg"
+                      />
+                    </div>
+                    <Link to="/centers">
+                      <Button size="lg" className="h-12 bg-card text-foreground shadow-lg hover:bg-muted">
+                        <MapPin className="mr-1.5 h-4 w-4" /> Find
+                      </Button>
+                    </Link>
+                  </div>
+                  <div className="mt-8 flex justify-center gap-6 sm:gap-10">
+                    {stats.map((s) => (
+                      <div key={s.label} className="text-center">
+                        <div className="font-display text-2xl font-extrabold text-white">{s.value}</div>
+                        <div className="text-xs text-white/70">{s.label}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         ))}
 
-        <div className="container relative z-10 flex h-full flex-col items-center justify-center text-center">
-          <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            {slides[currentSlide].title}
-          </h1>
-          <p className="mt-4 max-w-xl text-base text-white/80 sm:text-lg">
-            {slides[currentSlide].desc}
-          </p>
-
-          <div className="mx-auto mt-8 flex max-w-lg gap-2">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                placeholder="Search by district, city, or centre..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="h-12 bg-card pl-9 text-base shadow-lg"
-              />
-            </div>
-            <Link to="/centers">
-              <Button size="lg" className="h-12 bg-card text-foreground shadow-lg hover:bg-muted glow-hover">
-                <MapPin className="mr-1.5 h-4 w-4" /> Find
-              </Button>
-            </Link>
-          </div>
-
-          <div className="mt-8 flex justify-center gap-6 sm:gap-10">
-            {stats.map((s) => (
-              <div key={s.label} className="text-center">
-                <div className="font-display text-2xl font-extrabold text-white">{s.value}</div>
-                <div className="text-xs text-white/70">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* Slider Controls */}
-        <button onClick={prevSlide} className="absolute left-3 top-1/2 z-20 -translate-y-1/2 rounded-full bg-black/30 p-2 text-white backdrop-blur hover:bg-black/50">
+        <button onClick={prevSlide} className="absolute left-3 top-1/2 z-20 -translate-y-1/2 rounded-full bg-black/20 p-2 text-foreground backdrop-blur hover:bg-black/30">
           <ChevronLeft className="h-5 w-5" />
         </button>
-        <button onClick={nextSlide} className="absolute right-3 top-1/2 z-20 -translate-y-1/2 rounded-full bg-black/30 p-2 text-white backdrop-blur hover:bg-black/50">
+        <button onClick={nextSlide} className="absolute right-3 top-1/2 z-20 -translate-y-1/2 rounded-full bg-black/20 p-2 text-foreground backdrop-blur hover:bg-black/30">
           <ChevronRight className="h-5 w-5" />
         </button>
 
@@ -128,7 +171,7 @@ const Index = () => {
             <button
               key={i}
               onClick={() => setCurrentSlide(i)}
-              className={`h-2 rounded-full transition-all ${i === currentSlide ? "w-6 bg-white" : "w-2 bg-white/50"}`}
+              className={`h-2 rounded-full transition-all ${i === currentSlide ? "w-6 bg-primary" : "w-2 bg-primary/30"}`}
             />
           ))}
         </div>
@@ -141,7 +184,7 @@ const Index = () => {
             <Link
               key={a.label}
               to={a.to}
-              className="group flex flex-col items-center gap-2 rounded-lg border bg-card p-4 shadow-card transition-all hover:shadow-card-hover glow-hover sm:p-5"
+              className="group flex flex-col items-center gap-2 rounded-lg border bg-card p-4 shadow-card transition-all hover:shadow-card-hover sm:p-5"
             >
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent">
                 <a.icon className="h-5 w-5 text-accent-foreground" />
@@ -151,11 +194,6 @@ const Index = () => {
             </Link>
           ))}
         </div>
-      </section>
-
-      {/* Emergency */}
-      <section className="container mt-8">
-        <EmergencyBanner />
       </section>
 
       {/* Featured Institutions */}
@@ -185,7 +223,7 @@ const Index = () => {
         {!search.trim() && (
           <div className="mt-8 text-center">
             <Link to="/centers">
-              <Button variant="outline" size="lg" className="gap-2 rounded-full glow-hover">
+              <Button variant="outline" size="lg" className="gap-2 rounded-full">
                 <MapPin className="h-4 w-4" /> Explore All Centers
               </Button>
             </Link>
@@ -226,21 +264,21 @@ const Index = () => {
           <h2 className="mb-6 text-center font-display text-xl font-bold sm:text-2xl">Our Community Impact</h2>
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="overflow-hidden rounded-lg border shadow-card">
-              <img src={communityAwareness} alt="Community cancer awareness walk" className="h-48 w-full object-cover" />
+              <img src={communityAwareness} alt="Community cancer awareness walk" className="h-48 w-full object-cover" loading="lazy" />
               <div className="p-4">
                 <h3 className="font-display text-sm font-bold">Awareness Campaigns</h3>
                 <p className="mt-1 text-xs text-muted-foreground">Community volunteers spreading cancer awareness across Malawi.</p>
               </div>
             </div>
             <div className="overflow-hidden rounded-lg border shadow-card">
-              <img src={hsaVisit} alt="Health surveillance assistant visiting community" className="h-48 w-full object-cover" />
+              <img src={hsaVisit} alt="Health surveillance assistant visiting community" className="h-48 w-full object-cover" loading="lazy" />
               <div className="p-4">
                 <h3 className="font-display text-sm font-bold">HSA Home Visits</h3>
                 <p className="mt-1 text-xs text-muted-foreground">Health workers bringing cancer care directly to families.</p>
               </div>
             </div>
             <div className="overflow-hidden rounded-lg border shadow-card">
-              <img src={hopeFamily} alt="Family supported through cancer journey" className="h-48 w-full object-cover" />
+              <img src={hopeFamily} alt="Family supported through cancer journey" className="h-48 w-full object-cover" loading="lazy" />
               <div className="p-4">
                 <h3 className="font-display text-sm font-bold">Stories of Hope</h3>
                 <p className="mt-1 text-xs text-muted-foreground">Families finding strength and hope through early detection.</p>
@@ -285,7 +323,7 @@ const Index = () => {
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link to="/centers">
-              <Button size="lg" className="gap-2 bg-hero-gradient text-primary-foreground">
+              <Button size="lg" className="gap-2">
                 <MapPin className="h-4 w-4" /> Find Nearest Centre
               </Button>
             </Link>

@@ -44,10 +44,19 @@ const Navbar = () => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start">
                 <DropdownMenuItem asChild>
-                  <Link to="/centers">Cancer Services Directory</Link>
+                  <Link to="/screening">Screening</Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link to="/centers?type=psychosocial">Psychosocial Support & Mental Health</Link>
+                  <Link to="/histopathology">Histopathology</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/treatment">Treatment</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/services">Our Services</Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/support">Find Support</Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

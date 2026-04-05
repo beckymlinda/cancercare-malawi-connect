@@ -35,7 +35,7 @@ const MalawiMap = () => {
   const [selected, setSelected] = useState<CancerCenter[] | null>(null);
 
   return (
-    <div className="relative mx-auto h-full w-full max-w-[400px]">
+    <div className="relative mx-auto h-full w-full max-w-[400px] sm:max-w-[500px]">
       <img src={malawiMap} alt="Map of Malawi" className="h-full w-full object-contain" />
       
       {/* Dots */}
@@ -56,7 +56,7 @@ const MalawiMap = () => {
 
       {/* Popup */}
       {selected && (
-        <div className="absolute left-1/2 top-1/2 z-30 w-64 -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-card p-4 shadow-xl">
+        <div className="absolute left-1/2 top-1/2 z-30 w-64 max-w-[90vw] -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-card p-4 shadow-xl">
           <button onClick={() => setSelected(null)} className="absolute right-2 top-2 text-muted-foreground hover:text-foreground">
             <X className="h-4 w-4" />
           </button>

@@ -20,8 +20,8 @@ const stats = [
 
 const quickActions = [
   { icon: MapPin, label: "Find Services", desc: "Locate screening near you", to: "/centers" },
-  { icon: Stethoscope, label: "Cancer Types", desc: "Learn about different cancers", to: "/learn" },
-  { icon: Brain, label: "Psychosocial Support", desc: "Mental health & counselling", to: "/centers?type=psychosocial" },
+  { icon: Stethoscope, label: "Learn", desc: "Learn about different cancers", to: "/learn" },
+  { icon: Brain, label: "Need Support", desc: "Mental health & counselling", to: "/support" },
   { icon: BookOpen, label: "Resources", desc: "Education, news & campaigns", to: "/learn" },
 ];
 
@@ -91,7 +91,7 @@ const Index = () => {
             </div>
           </div>
           {/* Right: Map */}
-          <div className="hidden flex-1 sm:block">
+          <div className="flex-1">
             <MalawiMap />
           </div>
         </div>

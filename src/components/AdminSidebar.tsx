@@ -16,10 +16,8 @@ import {
 
 const navItems = [
   { to: "/admin", label: "Overview", icon: LayoutDashboard },
-  { to: "/admin/patients", label: "Patients", icon: Users },
   { to: "/admin/facilities", label: "Facilities", icon: Building2 },
   { to: "/admin/costs", label: "Cost Editor", icon: DollarSign },
-  { to: "/admin/hsa", label: "HSA Tracking", icon: UserCheck },
   { to: "/admin/analytics", label: "Analytics", icon: BarChart3 },
 ];
 

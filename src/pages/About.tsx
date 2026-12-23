@@ -94,8 +94,8 @@ const About = () => {
           <Users className="mr-2 inline-block h-5 w-5 text-primary" />
           Our Team
         </h2>
-        <div className="grid gap-6 sm:grid-cols-2">
-          <div className="rounded-lg border bg-card p-6">
+        <div className="grid gap-6 sm:grid-cols-2 sm:items-stretch">
+          <div className="flex h-full flex-col rounded-lg border bg-card p-6">
             <img src={teamFrank} alt="Frank Nkhwazi" className="mb-4 h-32 w-32 rounded-full object-cover mx-auto" />
             <h3 className="font-display text-base font-bold text-foreground text-center">Frank Nkhwazi</h3>
             <p className="text-xs font-semibold text-primary text-center">Project Lead</p>
@@ -103,26 +103,18 @@ const About = () => {
               Mr. Nkhwazi, a Co-founder of MuniwaCancer, is a globally certified cancer registrar and histotechnologist with extensive expertise in cancer diagnostics, surveillance, and research innovation. His professional background spans histopathology, cancer registration, and data-driven strategies that enhance diagnostic accuracy and inform national cancer control efforts. His leadership is driven by a mission to transform cancer care in Malawi through innovation, evidence, and measurable impact.
             </p>
           </div>
-          <div className="rounded-lg border bg-card p-6">
+          <div className="flex h-full flex-col rounded-lg border bg-card p-6">
             <img src={teamLusungu} alt="Lusungu Ali" className="mb-4 h-32 w-32 rounded-full object-cover mx-auto" />
             <h3 className="font-display text-base font-bold text-foreground text-center">Lusungu Ali</h3>
             <p className="text-xs font-semibold text-primary text-center">Principal Investigator</p>
             <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              Ms. Ali, also a Co-founder of MuniwaCancer, is a biomedical scientist and histotechnologist with over a decade of frontline experience in cancer diagnostics. Her career in histopathology has placed her at the critical juncture where laboratory science directly informs life-saving treatment decisions giving her deep insight into systemic challenges that contribute to late-stage cancer presentations in Malawi. Passionate about cancer control, she advocates for strengthened early detection systems, expanded screening programs, and equitable access to high-quality diagnostic services. She is particularly committed to leveraging digital and innovative technologies to expand diagnostic capacity and reduce disparities in cancer care.
+              Ms. Ali, also a Co-founder of MuniwaCancer, is a biomedical scientist and histotechnologist with over a decade of frontline experience in cancer diagnostics. Her work connects laboratory science to life-saving treatment decisions and provides insight into the systemic challenges behind late cancer presentations in Malawi. She advocates for stronger early detection, expanded screening, equitable diagnostic services, and innovative digital solutions that reduce disparities in cancer care.
             </p>
           </div>
         </div>
 
         {/* Additional Team Roles */}
         <div className="mt-8 space-y-6">
-          <div className="rounded-lg border bg-card p-6">
-            <h3 className="font-display text-base font-bold text-foreground">Technical Development Team</h3>
-            <p className="text-xs font-semibold text-primary mt-1">Ms. Rabecca Mlinda — Team Lead</p>
-            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              Ms. Rabecca Mlinda is a Malawian-based software engineer and team lead at Dawn Digital Hub. Her technical team is responsible for the technical systems development and programming of this project's digital platform. She brings substantial expertise in software development, systems design, and innovation, with a proven record of creating digital solutions for healthcare that effectively bridge technology and community needs. In this project, she will lead the design and development of the digital platform, ensuring that it is technically robust, user-friendly, and locally relevant. Her leadership will foster community ownership of the platform, strengthen Malawi's emerging technology ecosystem, and contribute to sustainable capacity-building and job creation.
-            </p>
-          </div>
-
           <div className="rounded-lg border bg-card p-6">
             <h3 className="font-display text-base font-bold text-foreground">National Mapping & Data Team</h3>
             <p className="text-xs font-semibold text-primary mt-1">To be hired</p>

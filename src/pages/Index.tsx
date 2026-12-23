@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { cancerCenters } from "@/data/centers";
 import CenterCard from "@/components/CenterCard";
 import MalawiMap from "@/components/MalawiMap";
+import heroCommunity from "@/assets/hero-community.jpg";
 import communityAwareness from "@/assets/community-awareness.jpg";
 import hopeFamily from "@/assets/hope-family.jpg";
 import hsaVisit from "@/assets/hsa-visit.jpg";
@@ -55,14 +56,19 @@ const Index = () => {
     <div className="flex flex-col">
       {/* Hero with Map */}
       <section className="relative h-[520px] overflow-hidden sm:h-[580px]">
-        <div className="absolute inset-0 bg-gradient-to-br from-[hsl(var(--primary)/0.15)] to-[hsl(var(--accent)/0.1)]" />
+        <img
+          src={heroCommunity}
+          alt=""
+          className="absolute inset-0 h-full w-full bg-[#d7ad28] object-contain object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/15" />
         <div className="container relative z-10 flex h-full items-center gap-8">
           {/* Left: Text */}
           <div className="flex-1 text-left">
-            <h1 className="font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-white drop-shadow-md sm:text-4xl">
               {heroSlide.title}
             </h1>
-            <p className="mt-3 max-w-md text-sm text-muted-foreground sm:text-base">
+            <p className="mt-3 max-w-md text-sm text-white/90 drop-shadow sm:text-base">
               {heroSlide.desc}
             </p>
             <div className="mt-6 flex max-w-md gap-2">
@@ -84,8 +90,8 @@ const Index = () => {
             <div className="mt-6 flex gap-6">
               {stats.map((s) => (
                 <div key={s.label} className="text-center">
-                  <div className="font-display text-xl font-extrabold text-primary">{s.value}</div>
-                  <div className="text-[10px] text-muted-foreground">{s.label}</div>
+                  <div className="font-display text-xl font-extrabold text-white drop-shadow">{s.value}</div>
+                  <div className="text-[10px] text-white/90 drop-shadow">{s.label}</div>
                 </div>
               ))}
             </div>

@@ -147,7 +147,7 @@ const About = () => {
               </Button>
             </Link>
             <Link to="/volunteer">
-              <Button size="lg" variant="outline" className="rounded-full border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 font-bold">
+              <Button size="lg" variant="outline" className="rounded-full border-2 border-white bg-white text-primary shadow-sm hover:bg-white/90 hover:text-primary font-bold">
                 Volunteer
               </Button>
             </Link>
